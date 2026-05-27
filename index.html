@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where Does Your Week Go? — Business Productivity Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #0F1E38; --navy2: #162640; --navy3: #1E3252;
+  --gold: #C9A84C; --gold-lt: rgba(201,168,76,0.13);
+  --mag: #B5487A; --mag-lt: rgba(181,72,122,0.12);
+  --slate: #8096B4; --muted: #5E7A9E;
+  --text: #E8EDF5; --white: #fff; --linen: #F0EDE8;
+}
+body { font-family: 'DM Sans', sans-serif; background: var(--navy); color: var(--text); min-height: 100vh; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #0A1528 0%, #162640 60%, #1c2e50 100%);
+  padding: 48px 40px 36px; border-bottom: 1px solid rgba(255,255,255,0.06);
+  position: relative; overflow: hidden;
+}
+.hero::before { content:''; position:absolute; top:-80px; right:-80px; width:280px; height:280px; border-radius:50%; background: radial-gradient(circle, rgba(181,72,122,0.16) 0%, transparent 70%); }
+.hero::after { content:''; position:absolute; bottom:-50px; left:8%; width:200px; height:200px; border-radius:50%; background: radial-gradient(circle, rgba(201,168,76,0.1) 0%, transparent 70%); }
+.eyebrow { font-size:10px; font-weight:600; letter-spacing:3.5px; text-transform:uppercase; color:var(--gold); margin-bottom:12px; }
+.hero h1 { font-family:'DM Serif Display', serif; font-size:clamp(24px,4vw,36px); color:var(--white); line-height:1.2; margin-bottom:10px; }
+.hero h1 em { color:var(--gold); font-style:italic; }
+.hero p { font-size:13.5px; color:var(--slate); line-height:1.65; max-width:580px; }
+
+/* EXPLAINER */
+.explainer { background:var(--navy2); margin:24px 24px 0; border-radius:14px; padding:22px 26px; border-left:4px solid var(--gold); }
+.exp-label { font-size:9px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+.formula { display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin-bottom:18px; }
+.fb { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:8px 13px; text-align:center; }
+.fb .fl { font-size:8px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:3px; }
+.fb .fv { font-family:'DM Serif Display',serif; font-size:16px; }
+.fop { font-family:'DM Serif Display',serif; font-size:20px; color:var(--gold); padding:0 5px; }
+.feq { font-family:'DM Serif Display',serif; font-size:20px; color:var(--white); padding:0 5px; }
+.fr { background:var(--mag-lt); border:1px solid rgba(181,72,122,0.35); border-radius:8px; padding:8px 13px; text-align:center; }
+.fr .fl { font-size:8px; color:var(--mag); text-transform:uppercase; letter-spacing:1px; margin-bottom:3px; }
+.fr .fv { font-family:'DM Serif Display',serif; font-size:16px; color:var(--mag); }
+.ft { background:var(--gold-lt); border:1px solid rgba(201,168,76,0.35); border-radius:8px; padding:8px 13px; text-align:center; }
+.ft .fl { font-size:8px; color:var(--gold); text-transform:uppercase; letter-spacing:1px; margin-bottom:3px; }
+.ft .fv { font-family:'DM Serif Display',serif; font-size:16px; color:var(--gold); }
+.steps { display:flex; gap:14px; flex-wrap:wrap; }
+.step { flex:1; min-width:150px; display:flex; gap:10px; align-items:flex-start; }
+.snum { background:var(--gold); color:var(--navy); font-family:'DM Serif Display',serif; font-size:12px; width:23px; height:23px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+.step p { font-size:11.5px; color:#9EB3CC; line-height:1.55; }
+.step p strong { color:var(--white); }
+
+/* LAYOUT */
+.layout { display:flex; gap:18px; padding:22px 24px 40px; align-items:flex-start; flex-wrap:wrap; }
+.left { flex:1; min-width:280px; display:flex; flex-direction:column; gap:9px; }
+.right { width:268px; flex-shrink:0; position:sticky; top:16px; display:flex; flex-direction:column; gap:11px; }
+
+/* CATEGORY CARDS */
+.cc { background:var(--navy2); border-radius:11px; padding:13px 15px; border-left:3px solid rgba(255,255,255,0.07); transition:background 0.15s; }
+.cc:hover { background:var(--navy3); }
+.ct { display:flex; align-items:center; gap:10px; margin-bottom:9px; }
+.ci { font-size:19px; flex-shrink:0; }
+.cn { font-size:12.5px; font-weight:600; flex:1; color:var(--white); }
+.ch { font-family:'DM Serif Display',serif; font-size:23px; min-width:50px; text-align:right; line-height:1; }
+.chl { font-size:8px; color:var(--muted); text-align:right; margin-top:1px; }
+.sr { display:flex; align-items:center; gap:9px; margin-bottom:4px; }
+.sm { font-size:9px; color:var(--muted); min-width:14px; }
+.sm:last-child { text-align:right; }
+input[type=range] { -webkit-appearance:none; flex:1; height:4px; border-radius:2px; outline:none; cursor:pointer; background:rgba(255,255,255,0.08); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:15px; height:15px; border-radius:50%; cursor:pointer; box-shadow:0 1px 5px rgba(0,0,0,0.5); }
+input[type=range]::-moz-range-thumb { width:15px; height:15px; border-radius:50%; cursor:pointer; border:none; }
+.cs { font-size:9.5px; color:var(--muted); font-style:italic; }
+
+/* RIGHT PANEL */
+.sc { background:var(--navy2); border-radius:11px; padding:17px; }
+.st { font-size:8.5px; font-weight:600; letter-spacing:2.5px; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+.donut-w { display:flex; justify-content:center; margin-bottom:14px; }
+svg.dn { width:126px; height:126px; }
+.wbar { width:100%; height:14px; border-radius:3px; overflow:hidden; display:flex; margin-bottom:10px; }
+.ws { height:100%; transition:width 0.25s ease; }
+.legend { display:flex; flex-direction:column; gap:4px; }
+.lr { display:flex; align-items:center; gap:6px; font-size:9.5px; color:#9EB3CC; }
+.ld { width:7px; height:7px; border-radius:1.5px; flex-shrink:0; }
+.lv { margin-left:auto; font-weight:600; }
+.stat { background:rgba(255,255,255,0.03); border-radius:9px; padding:15px; text-align:center; }
+.sn { font-family:'DM Serif Display',serif; font-size:40px; color:var(--gold); line-height:1; }
+.ss { font-size:10px; color:var(--muted); margin-top:5px; line-height:1.5; }
+.ss span { color:var(--gold); font-weight:600; }
+.ri { display:flex; align-items:center; gap:8px; background:rgba(255,255,255,0.03); border-radius:7px; padding:9px 11px; margin-bottom:8px; }
+.rl { font-size:10px; color:var(--muted); flex:1; }
+.rn { width:70px; background:rgba(255,255,255,0.06); border:1px solid rgba(201,168,76,0.3); border-radius:5px; color:var(--gold); font-family:'DM Serif Display',serif; font-size:15px; padding:4px 8px; text-align:right; outline:none; }
+.rn:focus { border-color:var(--gold); }
+.roi { background:var(--mag-lt); border:1px solid rgba(181,72,122,0.25); border-radius:9px; padding:13px; font-size:10.5px; }
+.roi strong { color:var(--gold); font-size:12px; }
+.rr { display:flex; justify-content:space-between; border-top:1px solid rgba(255,255,255,0.06); padding-top:6px; margin-top:6px; font-size:10px; }
+.rr span:last-child { color:var(--gold); font-weight:600; }
+.rt { border-top:1px solid rgba(201,168,76,0.3) !important; }
+.rt span:first-child { color:var(--white); font-weight:700; }
+.rt span:last-child { font-size:12px; }
+.warn { background:rgba(255,80,60,0.1); border:1px solid rgba(255,80,60,0.3); border-radius:6px; padding:7px 10px; font-size:9px; color:#FF7060; text-align:center; margin-top:6px; display:none; }
+
+/* FOOTER */
+.footer { border-top:1px solid rgba(255,255,255,0.06); padding:20px 24px; text-align:center; }
+.footer p { font-size:11px; color:var(--muted); }
+.footer a { color:var(--gold); text-decoration:none; }
+
+@media(max-width:640px) {
+  .hero { padding:32px 20px 28px; }
+  .explainer { margin:16px 14px 0; padding:16px 18px; }
+  .layout { padding:16px 14px 32px; }
+  .right { width:100%; position:static; }
+  .formula { gap:3px; }
+  .fb, .fr, .ft { padding:6px 8px; }
+  .fb .fv, .fr .fv, .ft .fv { font-size:13px; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">Business Productivity Calculator</div>
+  <h1>Where does your <em>40-hour week</em><br>actually go?</h1>
+  <p>Drag each slider to reflect your real week. Billable hours are calculated automatically — reduce admin time and watch them grow.</p>
+</div>
+
+<div class="explainer">
+  <div class="exp-label">How the math works</div>
+  <div class="formula">
+    <div class="fb"><div class="fl">Admin hrs/wk</div><div class="fv" style="color:#B5487A" id="ea">–</div></div>
+    <div class="fop">×</div>
+    <div class="fb"><div class="fl">Wage $/hr</div><div class="fv" style="color:#4A7CBF" id="ew">$50</div></div>
+    <div class="fop">×</div>
+    <div class="fb"><div class="fl">Weeks/yr</div><div class="fv" style="color:#5E7A9E">50</div></div>
+    <div class="feq">=</div>
+    <div class="fr"><div class="fl">Wage cost</div><div class="fv" id="ewc">–</div></div>
+    <div class="fop" style="color:#5E7A9E;font-size:15px">+</div>
+    <div class="fb"><div class="fl">Admin hrs/wk</div><div class="fv" style="color:#B5487A" id="ea2">–</div></div>
+    <div class="fop">×</div>
+    <div class="fb"><div class="fl">Bill rate $/hr</div><div class="fv" style="color:#C9A84C" id="er">$195</div></div>
+    <div class="fop">×</div>
+    <div class="fb"><div class="fl">Weeks/yr</div><div class="fv" style="color:#5E7A9E">50</div></div>
+    <div class="feq">=</div>
+    <div class="ft"><div class="fl">Total impact</div><div class="fv" id="et">–</div></div>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="snum">1</div><p><strong>Set your hours.</strong> Drag sliders to match how you actually spend your week.</p></div>
+    <div class="step"><div class="snum">2</div><p><strong>Two costs, not one.</strong> Admin time costs wages paid <em>and</em> revenue that could have been billed.</p></div>
+    <div class="step"><div class="snum">3</div><p><strong>The prize.</strong> Automate admin — recapture both costs and redirect time to billable work.</p></div>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="left" id="ctrl"></div>
+  <div class="right">
+
+    <div class="sc">
+      <div class="st">Your Week At a Glance</div>
+      <div class="donut-w">
+        <svg class="dn" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="38" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="15"/>
+          <g id="da"></g>
+          <text x="50" y="45" font-family="DM Serif Display,serif" font-size="14" fill="#C9A84C" text-anchor="middle" dominant-baseline="middle" font-weight="bold" id="dp"></text>
+          <text x="50" y="57" font-family="DM Sans,sans-serif" font-size="7.5" fill="#5E7A9E" text-anchor="middle" dominant-baseline="middle" id="dl"></text>
+        </svg>
+      </div>
+      <div class="wbar" id="wb"></div>
+      <div class="legend" id="leg"></div>
+    </div>
+
+    <div class="stat">
+      <div class="sn" id="snum">–</div>
+      <div class="ss">hrs/week recoverable for billing<br><span id="swage">–</span> in wages saved annually</div>
+    </div>
+
+    <div class="sc">
+      <div class="st">ROI Calculator</div>
+      <div class="ri"><span class="rl">Billing rate ($/hr)</span><input class="rn" type="number" id="rate" value="195" min="10" max="2000"></div>
+      <div class="ri"><span class="rl">Staff wage ($/hr)</span><input class="rn" type="number" id="wage" value="50" min="10" max="500"></div>
+      <div class="roi">
+        <strong id="radm">–</strong> hrs/week on admin
+        <div class="rr"><span id="wlbl">Wage cost (@ $50/hr)</span><span id="rw">–</span></div>
+        <div class="rr"><span>Lost billable revenue</span><span id="rr2">–</span></div>
+        <div class="rr rt"><span>Total annual impact</span><span id="rtot">–</span></div>
+      </div>
+      <div class="warn" id="warn">⚠ Admin exceeds 40 hrs — reduce a category</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="footer">
+  <p>Built with Claude · <a href="https://claude.ai" target="_blank">claude.ai</a></p>
+</div>
+
+<script>
+const CATS = [
+  {key:'admin',  icon:'📧', name:'Admin & Scheduling',    sub:'Emails, calendar, intake forms, reminders',      col:'#B5487A', def:7,  max:20},
+  {key:'book',   icon:'💰', name:'Bookkeeping & Billing', sub:'Invoicing, expenses, reconciliation, collections',col:'#4A7CBF', def:5,  max:15},
+  {key:'comms',  icon:'💬', name:'Client Communications', sub:'Follow-ups, correspondence, status updates',      col:'#2A7A5C', def:5,  max:15},
+  {key:'filing', icon:'📁', name:'Filing & Documents',    sub:'Contracts, records, organizing, archiving',       col:'#7B5EA7', def:4,  max:15},
+  {key:'comply', icon:'📋', name:'Compliance & Tax',      sub:'Filings, reports, licenses, regulatory tasks',   col:'#B87333', def:4,  max:12},
+  {key:'ops',    icon:'⚙️', name:'Vendor & Operations',   sub:'Supplier comms, tools, office management',       col:'#4A8E9A', def:3,  max:12},
+  {key:'people', icon:'👥', name:'People & HR',           sub:'Hiring, onboarding, payroll, performance',       col:'#8E4A5A', def:3,  max:12},
+];
+const st = {};
+CATS.forEach(c => { st[c.key] = c.def; });
+function adm() { return CATS.reduce((s,c)=>s+st[c.key],0); }
+function fmt(n) { return n>=1000?'$'+(n/1000).toFixed(1)+'K':'$'+Math.round(n); }
+
+// Build sliders
+const ctrl = document.getElementById('ctrl');
+CATS.forEach(cat => {
+  const div = document.createElement('div');
+  div.className = 'cc'; div.id = 'cc-'+cat.key;
+  div.style.borderLeftColor = cat.col;
+  div.innerHTML = `
+    <div class="ct">
+      <div class="ci">${cat.icon}</div>
+      <div class="cn">${cat.name}</div>
+      <div>
+        <div class="ch" id="h-${cat.key}" style="color:${cat.col}">${cat.def}.0</div>
+        <div class="chl">hrs / week</div>
+      </div>
+    </div>
+    <div class="sr">
+      <span class="sm">0</span>
+      <input type="range" min="0" max="${cat.max}" step="0.5" value="${cat.def}" id="s-${cat.key}">
+      <span class="sm">${cat.max}</span>
+    </div>
+    <div class="cs">${cat.sub}</div>`;
+  ctrl.appendChild(div);
+
+  // Thumb color
+  const sty = document.createElement('style');
+  sty.textContent = `#s-${cat.key}::-webkit-slider-thumb{background:${cat.col};}#s-${cat.key}::-moz-range-thumb{background:${cat.col};}`;
+  document.head.appendChild(sty);
+
+  const sl = div.querySelector('input');
+  const track = () => {
+    const p = ((sl.value-sl.min)/(sl.max-sl.min))*100;
+    sl.style.background = `linear-gradient(to right,${cat.col} ${p}%,rgba(255,255,255,0.08) ${p}%)`;
+  };
+  track();
+  sl.addEventListener('input', () => {
+    st[cat.key] = parseFloat(sl.value);
+    document.getElementById('h-'+cat.key).textContent = parseFloat(sl.value).toFixed(1);
+    track(); update();
+  });
+});
+
+function update() {
+  const a = adm();
+  const b = Math.max(0, 40-a);
+  document.getElementById('warn').style.display = a>40?'block':'none';
+
+  // Bar
+  const wb = document.getElementById('wb'); wb.innerHTML='';
+  CATS.forEach(c => {
+    if (st[c.key]<=0) return;
+    const s=document.createElement('div'); s.className='ws';
+    s.style.cssText=`width:${(st[c.key]/40)*100}%;background:${c.col};opacity:0.85`;
+    wb.appendChild(s);
+  });
+  if(b>0){const s=document.createElement('div');s.className='ws';s.style.cssText=`width:${(b/40)*100}%;background:#C9A84C`;wb.appendChild(s);}
+
+  // Donut
+  const g=document.getElementById('da'); g.innerHTML='';
+  const C=2*Math.PI*38; let off=0;
+  CATS.forEach(c => {
+    if(st[c.key]<=0)return;
+    const d=(st[c.key]/40)*C;
+    const el=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    el.setAttribute('cx',50);el.setAttribute('cy',50);el.setAttribute('r',38);
+    el.setAttribute('fill','none');el.setAttribute('stroke',c.col);el.setAttribute('stroke-width','15');
+    el.setAttribute('stroke-dasharray',`${d} ${C-d}`);
+    el.setAttribute('stroke-dashoffset',-off);
+    el.setAttribute('transform','rotate(-90 50 50)');
+    g.appendChild(el); off+=d;
+  });
+  if(b>0){
+    const d=(b/40)*C;
+    const el=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    el.setAttribute('cx',50);el.setAttribute('cy',50);el.setAttribute('r',38);
+    el.setAttribute('fill','none');el.setAttribute('stroke','#C9A84C');el.setAttribute('stroke-width','15');
+    el.setAttribute('stroke-dasharray',`${d} ${C-d}`);
+    el.setAttribute('stroke-dashoffset',-off);
+    el.setAttribute('transform','rotate(-90 50 50)');
+    g.appendChild(el);
+  }
+  document.getElementById('dp').textContent=Math.round((b/40)*100)+'%';
+  document.getElementById('dl').textContent='billable';
+
+  // Legend
+  const leg=document.getElementById('leg'); leg.innerHTML='';
+  CATS.forEach(c=>{
+    if(st[c.key]<=0)return;
+    const r=document.createElement('div');r.className='lr';
+    r.innerHTML=`<div class="ld" style="background:${c.col}"></div><span>${c.name}</span><span class="lv" style="color:${c.col}">${st[c.key].toFixed(1)}h</span>`;
+    leg.appendChild(r);
+  });
+  const br=document.createElement('div');br.className='lr';
+  br.style.cssText='margin-top:5px;padding-top:5px;border-top:1px solid rgba(201,168,76,0.2)';
+  br.innerHTML=`<div class="ld" style="background:#C9A84C;border-radius:50%"></div><span style="color:#C9A84C;font-weight:600">⭐ Billable work</span><span class="lv" style="color:#C9A84C">${b.toFixed(1)}h</span>`;
+  leg.appendChild(br);
+
+  const w=parseFloat(document.getElementById('wage').value)||50;
+  const r=parseFloat(document.getElementById('rate').value)||195;
+  document.getElementById('snum').textContent=b.toFixed(1);
+  document.getElementById('swage').textContent=fmt(a*w*50);
+  document.getElementById('wlbl').textContent=`Wage cost (@ $${w}/hr)`;
+  document.getElementById('radm').textContent=a.toFixed(1);
+  document.getElementById('rw').textContent=fmt(a*w*50)+'/yr';
+  document.getElementById('rr2').textContent=fmt(a*r*50)+'/yr';
+  document.getElementById('rtot').textContent=fmt(a*(w+r)*50)+'/yr';
+  document.getElementById('ea').textContent=a.toFixed(1);
+  document.getElementById('ea2').textContent=a.toFixed(1);
+  document.getElementById('ew').textContent='$'+w;
+  document.getElementById('er').textContent='$'+r;
+  document.getElementById('ewc').textContent=fmt(a*w*50);
+  document.getElementById('et').textContent=fmt(a*(w+r)*50);
+}
+
+document.getElementById('rate').addEventListener('input',update);
+document.getElementById('wage').addEventListener('input',update);
+update();
+</script>
+</body>
+</html>
